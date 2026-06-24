@@ -1,0 +1,8 @@
+node_modules
+build
+logs
+uploads
+package-lock.json
+.env
+.env.*
+src/database/migrations

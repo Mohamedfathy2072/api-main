@@ -1,0 +1,13 @@
+[
+    {
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.talabatek.app",
+            "sha256_cert_fingerprints": [
+                "5B:67:14:C9:6E:A5:59:C4:00:22:77:46:49:ED:E3:45:B3:B1:21:38:9F:D1:1E:CC:FB:8E:33:4D:46:70:F0:DD",
+                "8B:11:05:88:5B:A0:95:67:7E:CB:97:B7:00:CD:DF:F3:06:23:57:E3:EE:7A:6B:5F:81:6D:7F:60:16:83:F4:2A"
+            ]
+        }
+    }
+]

@@ -1,0 +1,10 @@
+node_modules
+.env
+build
+uploads
+logs
+*.log
+
+# Firebase Admin SDK service-account keys (credentials live in env only)
+*-firebase.json
+talabatek-firebase.json

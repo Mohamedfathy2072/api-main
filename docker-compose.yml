@@ -1,0 +1,53 @@
+name: talabatk
+
+services:
+    mysql:
+        image: mysql:8.0
+        container_name: talabatk-mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpass
+            MYSQL_DATABASE: talabatk
+            MYSQL_USER: talabatk
+            MYSQL_PASSWORD: talabatk123
+        ports:
+            - "3307:3306"
+        volumes:
+            - talabatk-mysql-data:/var/lib/mysql
+
+    minio:
+        image: minio/minio
+        container_name: talabatk-minio
+        restart: unless-stopped
+        environment:
+            MINIO_ROOT_USER: minioadmin
+            MINIO_ROOT_PASSWORD: minioadmin
+        ports:
+            - "9000:9000"
+            - "9001:9001"
+        volumes:
+            - talabatk-minio-data:/data
+        command: server /data --console-address ":9001"
+        healthcheck:
+            test: ["CMD", "mc", "ready", "local"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
+            start_period: 5s
+
+    minio-setup:
+        image: minio/mc
+        restart: "no"
+        depends_on:
+            minio:
+                condition: service_healthy
+        entrypoint: >
+            /bin/sh -c "
+            mc alias set local http://minio:9000 minioadmin minioadmin;
+            mc mb --ignore-existing local/talabatk;
+            mc anonymous set download local/talabatk;
+            "
+
+volumes:
+    talabatk-mysql-data:
+    talabatk-minio-data:
